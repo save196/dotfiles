@@ -41,7 +41,13 @@ set.list = true
 set.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- Open diagnostic float on ']d' and '[d'
-vim.diagnostic.config({ jump = { float = true } })
+vim.diagnostic.config({
+    jump = {
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+        end,
+    },
+})
 
 -- Colorscheme (available: 'gruvbox' and 'hackthebox')
 vim.g.theme = 'gruvbox'
